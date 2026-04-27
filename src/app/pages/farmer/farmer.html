@@ -1,0 +1,584 @@
+<!-- farmer-details.component.html -->
+<div class="min-h-screen bg-background py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Back Button -->
+    <button class="mb-6 flex items-center gap-2 text-text-secondary hover:text-primary transition-colors duration-200">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+      </svg>
+      Back to Farmers
+    </button>
+
+    <!-- Farmer Profile Header -->
+    <div class="bg-surface rounded-2xl shadow-sm overflow-hidden mb-8">
+      <!-- Cover Image -->
+      <div class="relative h-48 md:h-64">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&h=400&fit=crop" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+      </div>
+      
+      <!-- Farmer Info -->
+      <div class="relative px-6 pb-6">
+        <div class="flex flex-col md:flex-row md:items-end gap-4 -mt-16">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" class="w-32 h-32 rounded-full border-4 border-surface object-cover">
+          <div class="flex-1 md:pb-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-text-primary">Ahmed Hassan</h1>
+                <div class="flex items-center gap-2 mt-1">
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                    </svg>
+                    <span class="font-semibold text-text-primary">4.8</span>
+                    <span class="text-text-secondary text-sm">(124 reviews)</span>
+                  </div>
+                  <span class="w-1 h-1 bg-text-secondary rounded-full"></span>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span class="text-text-secondary">Nile Delta, Egypt</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button class="flex items-center gap-2 bg-surface border-2 border-primary text-primary px-5 py-2 rounded-xl font-medium hover:bg-primary-light/10 transition-all duration-200">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                  </svg>
+                  Message
+                </button>
+                <button class="flex items-center gap-2 bg-primary text-text-on-primary px-5 py-2 rounded-xl font-medium hover:bg-primary-dark transition-all duration-200">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                  </svg>
+                  Follow
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Left Column - Farmer Details (Sticky) -->
+      <div class="lg:col-span-1 space-y-6">
+        <!-- About Farmer Card -->
+        <div class="bg-surface rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-gray-100">
+            <h2 class="text-xl font-semibold text-text-primary">About Farmer</h2>
+          </div>
+          <div class="p-6 space-y-4">
+            <p class="text-text-secondary leading-relaxed">Ahmed is a third-generation farmer from the Nile Delta region. He specializes in organic strawberries and fresh herbs, using sustainable farming practices passed down through his family for over 50 years.</p>
+            <div class="flex items-center gap-3 pt-2">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span class="text-text-primary">Member since January 2020</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span class="text-text-primary">ahmed.hassan@example.com</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+              <span class="text-text-primary">+20 123 456 7890</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics Card -->
+        <div class="bg-surface rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-gray-100">
+            <h2 class="text-xl font-semibold text-text-primary">Statistics</h2>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-2 gap-6">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-primary">47</div>
+                <div class="text-sm text-text-secondary mt-1">Products</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-primary">1,247</div>
+                <div class="text-sm text-text-secondary mt-1">Total Sales</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-primary">98%</div>
+                <div class="text-sm text-text-secondary mt-1">Satisfaction</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-primary">3-5 days</div>
+                <div class="text-sm text-text-secondary mt-1">Avg. Delivery</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Farming Practices Card -->
+        <div class="bg-surface rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-gray-100">
+            <h2 class="text-xl font-semibold text-text-primary">Farming Practices</h2>
+          </div>
+          <div class="p-6 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <span class="text-text-primary">100% Organic Certified</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <span class="text-text-primary">Sustainable Water Management</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <span class="text-text-primary">No Pesticides or Chemicals</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <span class="text-text-primary">Hand-Picked at Peak Ripeness</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Tabs Section -->
+      <div class="lg:col-span-2">
+        <!-- Tabs Navigation -->
+        <div class="bg-surface rounded-2xl shadow-sm overflow-hidden">
+          <div class="border-b border-gray-100">
+            <div class="flex">
+              <button (click)="activeTab = 'products'" [class.border-primary]="activeTab === 'products'" [class.text-primary]="activeTab === 'products'" class="flex-1 px-6 py-4 text-center font-medium border-b-2 transition-all duration-200" [class.border-transparent]="activeTab !== 'products'" [class.text-text-secondary]="activeTab !== 'products'">
+                <div class="flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                  </svg>
+                  Products
+                </div>
+              </button>
+              <button (click)="activeTab = 'reviews'" [class.border-primary]="activeTab === 'reviews'" [class.text-primary]="activeTab === 'reviews'" class="flex-1 px-6 py-4 text-center font-medium border-b-2 transition-all duration-200" [class.border-transparent]="activeTab !== 'reviews'" [class.text-text-secondary]="activeTab !== 'reviews'">
+                <div class="flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                  </svg>
+                  Reviews
+                </div>
+              </button>
+              <button (click)="activeTab = 'posts'" [class.border-primary]="activeTab === 'posts'" [class.text-primary]="activeTab === 'posts'" class="flex-1 px-6 py-4 text-center font-medium border-b-2 transition-all duration-200" [class.border-transparent]="activeTab !== 'posts'" [class.text-text-secondary]="activeTab !== 'posts'">
+                <div class="flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                  </svg>
+                  Posts
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="p-6">
+            <!-- Products Tab -->
+            <div *ngIf="activeTab === 'products'">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Product 1 -->
+                <div class="flex gap-4 p-4 bg-surface-hover rounded-xl hover:shadow-md transition-shadow">
+                  <div class="w-24 h-24 bg-accent rounded-lg overflow-hidden flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca5?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-semibold text-text-primary">Organic Fresh Strawberries</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex items-center gap-0.5">
+                        <svg class="w-3 h-3 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <span class="text-xs text-text-primary">4.9</span>
+                      </div>
+                      <span class="text-xs text-text-secondary">(156 in stock)</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                      <div>
+                        <span class="text-lg font-bold text-primary">$4.99</span>
+                        <span class="text-xs text-text-secondary"> /500g</span>
+                      </div>
+                      <button class="bg-primary text-text-on-primary px-3 py-1 rounded-lg text-sm font-medium hover:bg-primary-dark transition-colors">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="flex gap-4 p-4 bg-surface-hover rounded-xl hover:shadow-md transition-shadow">
+                  <div class="w-24 h-24 bg-accent rounded-lg overflow-hidden flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1590788351102-bb1e46acb1c1?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-semibold text-text-primary">Fresh Organic Basil</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex items-center gap-0.5">
+                        <svg class="w-3 h-3 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <span class="text-xs text-text-primary">4.8</span>
+                      </div>
+                      <span class="text-xs text-text-secondary">(234 in stock)</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                      <div>
+                        <span class="text-lg font-bold text-primary">$2.99</span>
+                        <span class="text-xs text-text-secondary"> /bunch</span>
+                      </div>
+                      <button class="bg-primary text-text-on-primary px-3 py-1 rounded-lg text-sm font-medium hover:bg-primary-dark transition-colors">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="flex gap-4 p-4 bg-surface-hover rounded-xl hover:shadow-md transition-shadow">
+                  <div class="w-24 h-24 bg-accent rounded-lg overflow-hidden flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1590788351102-bb1e46acb1c1?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-semibold text-text-primary">Fresh Mint Leaves</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex items-center gap-0.5">
+                        <svg class="w-3 h-3 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <span class="text-xs text-text-primary">4.7</span>
+                      </div>
+                      <span class="text-xs text-text-secondary">(189 in stock)</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                      <div>
+                        <span class="text-lg font-bold text-primary">$1.99</span>
+                        <span class="text-xs text-text-secondary"> /bunch</span>
+                      </div>
+                      <button class="bg-primary text-text-on-primary px-3 py-1 rounded-lg text-sm font-medium hover:bg-primary-dark transition-colors">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="flex gap-4 p-4 bg-surface-hover rounded-xl hover:shadow-md transition-shadow">
+                  <div class="w-24 h-24 bg-accent rounded-lg overflow-hidden flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1590788351102-bb1e46acb1c1?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-semibold text-text-primary">Rosemary Fresh Herbs</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex items-center gap-0.5">
+                        <svg class="w-3 h-3 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <span class="text-xs text-text-primary">4.9</span>
+                      </div>
+                      <span class="text-xs text-text-secondary">(67 in stock)</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                      <div>
+                        <span class="text-lg font-bold text-primary">$2.49</span>
+                        <span class="text-xs text-text-secondary"> /bunch</span>
+                      </div>
+                      <button class="bg-primary text-text-on-primary px-3 py-1 rounded-lg text-sm font-medium hover:bg-primary-dark transition-colors">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 text-center">
+                <button class="text-primary hover:text-primary-dark font-medium">View All Products →</button>
+              </div>
+            </div>
+
+            <!-- Reviews Tab -->
+            <div *ngIf="activeTab === 'reviews'">
+              <!-- Rating Summary -->
+              <div class="bg-surface-hover rounded-xl p-6 mb-6">
+                <div class="flex items-center gap-8 flex-wrap">
+                  <div class="text-center">
+                    <div class="text-5xl font-bold text-primary">4.8</div>
+                    <div class="flex items-center gap-1 mt-2">
+                      <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                      </svg>
+                      <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                      </svg>
+                      <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                      </svg>
+                      <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                      </svg>
+                      <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                      </svg>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-2">Based on 124 reviews</p>
+                  </div>
+                  <div class="flex-1 space-y-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm text-text-secondary w-8">5 ★</span>
+                      <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary rounded-full" style="width: 78%"></div>
+                      </div>
+                      <span class="text-sm text-text-secondary w-8">97</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm text-text-secondary w-8">4 ★</span>
+                      <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary rounded-full" style="width: 15%"></div>
+                      </div>
+                      <span class="text-sm text-text-secondary w-8">18</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm text-text-secondary w-8">3 ★</span>
+                      <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary rounded-full" style="width: 5%"></div>
+                      </div>
+                      <span class="text-sm text-text-secondary w-8">6</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm text-text-secondary w-8">2 ★</span>
+                      <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary rounded-full" style="width: 2%"></div>
+                      </div>
+                      <span class="text-sm text-text-secondary w-8">2</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm text-text-secondary w-8">1 ★</span>
+                      <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary rounded-full" style="width: 0%"></div>
+                      </div>
+                      <span class="text-sm text-text-secondary w-8">1</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reviews List -->
+              <div class="space-y-6">
+                <!-- Review 1 -->
+                <div class="border-b border-gray-100 pb-6">
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-primary-light/20 rounded-full flex items-center justify-center text-primary font-semibold">S</div>
+                    <div class="flex-1">
+                      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <div>
+                          <h4 class="font-semibold text-text-primary">Sarah Mohamed</h4>
+                          <div class="flex items-center gap-1 mt-1">
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                          </div>
+                        </div>
+                        <span class="text-sm text-text-secondary">March 15, 2024</span>
+                      </div>
+                      <p class="text-text-secondary leading-relaxed">Ahmed is an amazing farmer! His strawberries are always fresh and sweet. He responds quickly to messages and delivers on time. Highly recommend!</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="border-b border-gray-100 pb-6">
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-primary-light/20 rounded-full flex items-center justify-center text-primary font-semibold">O</div>
+                    <div class="flex-1">
+                      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <div>
+                          <h4 class="font-semibold text-text-primary">Omar Khaled</h4>
+                          <div class="flex items-center gap-1 mt-1">
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                          </div>
+                        </div>
+                        <span class="text-sm text-text-secondary">March 10, 2024</span>
+                      </div>
+                      <p class="text-text-secondary leading-relaxed">Great quality products! The basil I ordered was so fresh and fragrant. Will definitely order again.</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="pb-6">
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-primary-light/20 rounded-full flex items-center justify-center text-primary font-semibold">L</div>
+                    <div class="flex-1">
+                      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <div>
+                          <h4 class="font-semibold text-text-primary">Layla Ibrahim</h4>
+                          <div class="flex items-center gap-1 mt-1">
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                          </div>
+                        </div>
+                        <span class="text-sm text-text-secondary">March 5, 2024</span>
+                      </div>
+                      <p class="text-text-secondary leading-relaxed">Best farmer on this platform! The strawberries are amazing and Ahmed is very professional. Highly recommended!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 text-center">
+                <button class="bg-primary text-text-on-primary px-6 py-2 rounded-xl font-medium hover:bg-primary-dark transition-colors">Write a Review</button>
+              </div>
+            </div>
+
+            <!-- Posts Tab -->
+            <div *ngIf="activeTab === 'posts'">
+              <div class="space-y-6">
+                <!-- Post 1 -->
+                <div class="bg-surface-hover rounded-xl p-5">
+                  <div class="flex items-start gap-3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h4 class="font-semibold text-text-primary">Ahmed Hassan</h4>
+                        <span class="text-xs bg-primary-light/10 text-primary px-2 py-0.5 rounded-full">Farmer</span>
+                        <span class="text-xs text-text-secondary">• 2 hours ago</span>
+                      </div>
+                      <p class="text-text-primary mt-2">Just harvested our first batch of organic strawberries this season! 🍓 They're incredibly sweet and juicy. Available now on the platform!</p>
+                      <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca5?w=600&h=400&fit=crop" class="w-full rounded-xl mt-3">
+                      <div class="flex items-center gap-4 mt-3 pt-3 border-t border-gray-200">
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                          </svg>
+                          <span>342 Likes</span>
+                        </button>
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                          </svg>
+                          <span>47 Comments</span>
+                        </button>
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                          </svg>
+                          <span>28 Shares</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="bg-surface-hover rounded-xl p-5">
+                  <div class="flex items-start gap-3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h4 class="font-semibold text-text-primary">Ahmed Hassan</h4>
+                        <span class="text-xs bg-primary-light/10 text-primary px-2 py-0.5 rounded-full">Farmer</span>
+                        <span class="text-xs text-text-secondary">• 1 day ago</span>
+                      </div>
+                      <p class="text-text-primary mt-2">Tips for growing organic strawberries at home! 🍓 Here's what I've learned over the years:</p>
+                      <div class="bg-white rounded-xl p-4 mt-3 space-y-2">
+                        <div class="flex items-start gap-2">
+                          <span class="text-primary font-bold">✓</span>
+                          <p class="text-sm text-text-primary">Use organic compost mixed with well-draining soil</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                          <span class="text-primary font-bold">✓</span>
+                          <p class="text-sm text-text-primary">Water in the morning to prevent fungal diseases</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                          <span class="text-primary font-bold">✓</span>
+                          <p class="text-sm text-text-primary">Mulch around plants to retain moisture and prevent weeds</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                          <span class="text-primary font-bold">✓</span>
+                          <p class="text-sm text-text-primary">Harvest when berries are fully red for best flavor</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-4 mt-3 pt-3 border-t border-gray-200">
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                          </svg>
+                          <span>567 Likes</span>
+                        </button>
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                          </svg>
+                          <span>123 Comments</span>
+                        </button>
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                          </svg>
+                          <span>67 Shares</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="bg-surface-hover rounded-xl p-5">
+                  <div class="flex items-start gap-3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h4 class="font-semibold text-text-primary">Ahmed Hassan</h4>
+                        <span class="text-xs bg-primary-light/10 text-primary px-2 py-0.5 rounded-full">Farmer</span>
+                        <span class="text-xs text-text-secondary">• 3 days ago</span>
+                      </div>
+                      <p class="text-text-primary mt-2">Thank you to all our customers for the amazing support! We've reached 1,000+ sales on the platform. To celebrate, use code <span class="font-bold text-primary">HARVEST10</span> for 10% off your next order! 🌱</p>
+                      <div class="flex items-center gap-4 mt-3 pt-3 border-t border-gray-200">
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                          </svg>
+                          <span>892 Likes</span>
+                        </button>
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                          </svg>
+                          <span>201 Comments</span>
+                        </button>
+                        <button class="flex items-center gap-1 text-text-secondary hover:text-primary text-sm">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                          </svg>
+                          <span>145 Shares</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,297 @@
+<div class="auth">
+  <div class="auth__bg absolute inset-0 z-0">
+    <img
+      src="/images/auth-bg.jpg"
+      alt="Agricultural field background"
+      class="w-full h-full object-cover blur-sm"
+    />
+    <div class="auth__bg-overlay absolute inset-0 bg-black/20"></div>
+  </div>
+
+  <div
+    class="auth__card relative z-10 max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row"
+  >
+    <div class="auth__panel md:w-2/5 bg-primary p-10 text-white flex flex-col justify-center">
+      <h2 class="auth__panel-title text-3xl font-bold mb-4">Welcome to Taawuny!</h2>
+      <p class="auth__panel-desc text-green-50/90 mb-8 leading-relaxed">
+        Join thousands of farmers and traders in a smarter agricultural community.
+      </p>
+
+      <ul class="auth__features space-y-5">
+        <li class="auth__features-item flex items-center gap-3">
+          <div class="auth__features-item-icon bg-white/20 p-1 rounded-full text-xs">✓</div>
+          <span class="auth__features-item-text text-sm font-medium">Direct Market Access</span>
+        </li>
+        <li class="auth__features-item flex items-center gap-3">
+          <div class="auth__features-item-icon bg-white/20 p-1 rounded-full text-xs">✓</div>
+          <span class="auth__features-item-text text-sm font-medium">AI Crop Diagnosis</span>
+        </li>
+        <li class="auth__features-item flex items-center gap-3">
+          <div class="auth__features-item-icon bg-white/20 p-1 rounded-full text-xs">✓</div>
+          <span class="auth__features-item-text text-sm font-medium">Real-time Price Tracking</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="auth__form md:w-3/5 p-8 md:p-14 bg-white overflow-y-auto">
+      <div class="auth__form-header mb-8">
+        <h1 class="text-2xl font-bold text-text-primary">Create your account</h1>
+        <p class="text-text-secondary mt-1 text-sm">
+          Already have an account?
+          <a routerLink="/login" class="text-primary font-bold hover:underline">Login</a>
+        </p>
+      </div>
+
+      <div class="auth__user-types grid grid-cols-2 gap-4 mb-8">
+        <button
+          type="button"
+          class="auth__user-type-card"
+          [class.active]="selectedRole === 'Farmer'"
+          (click)="setRole('Farmer')"
+        >
+          <i class="pi pi-truck text-xl mb-1"></i>
+          <span>Farmer</span>
+        </button>
+
+        <button
+          type="button"
+          class="auth__user-type-card"
+          [class.active]="selectedRole === 'Trader'"
+          (click)="setRole('Trader')"
+        >
+          <i class="pi pi-shop text-xl mb-1"></i>
+          <span>Trader</span>
+        </button>
+      </div>
+
+      <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="auth__form-group">
+            <label class="auth__form-label">Full Name <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              name="FullName"
+              ngModel
+              required
+              [pattern]="fullNamePattern"
+              placeholder="Mohamed Ahmed"
+              class="auth__form-input text-gray-800 bg-white placeholder-gray-400"
+              #fullName="ngModel"
+            />
+            @if (fullName.invalid && fullName.touched) {
+              @if (fullName.errors?.['required']) {
+                <p class="text-red-500 text-xs mt-1">Full name is required</p>
+              }
+              @if (fullName.errors?.['pattern']) {
+                <p class="text-red-500 text-xs mt-1">
+                  Full name can only contain letters, spaces, hyphens, and apostrophes
+                </p>
+              }
+            }
+          </div>
+
+          <div class="auth__form-group">
+            <label class="auth__form-label">Username <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              name="UserName"
+              ngModel
+              required
+              [pattern]="userNamePattern"
+              placeholder="mohamed_ahmed"
+              class="auth__form-input text-gray-800 bg-white placeholder-gray-400"
+              #userName="ngModel"
+            />
+            @if (userName.invalid && userName.touched) {
+              @if (userName.errors?.['required']) {
+                <p class="text-red-500 text-xs mt-1">User name is required</p>
+              }
+              @if (userName.errors?.['pattern']) {
+                <p class="text-red-500 text-xs mt-1">
+                  User name can only contain letters, numbers, underscores (3-20 chars)
+                </p>
+              }
+            }
+          </div>
+        </div>
+
+        <div class="auth__form-group">
+          <label class="auth__form-label">Email Address <span class="text-red-500">*</span></label>
+          <input
+            type="email"
+            name="Email"
+            ngModel
+            required
+            email
+            [pattern]="emailPattern"
+            placeholder="name@example.com"
+            class="auth__form-input text-gray-800 bg-white placeholder-gray-400"
+            #email="ngModel"
+          />
+          @if (email.invalid && email.touched) {
+            @if (email.errors?.['required']) {
+              <p class="text-red-500 text-xs mt-1">Email is required</p>
+            }
+            @if (email.errors?.['pattern']) {
+              <p class="text-red-500 text-xs mt-1">Invalid email address</p>
+            }
+          }
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="auth__form-group">
+            <label class="auth__form-label">Password <span class="text-red-500">*</span></label>
+            <input
+              type="password"
+              name="Password"
+              ngModel
+              required
+              minlength="8"
+              [pattern]="passwordPattern"
+              placeholder="••••••••"
+              class="auth__form-input text-gray-800 bg-white placeholder-gray-400"
+              #password="ngModel"
+            />
+            @if (password.invalid && password.touched) {
+              @if (password.errors?.['required']) {
+                <p class="text-red-500 text-xs mt-1">Password is required</p>
+              }
+              @if (password.errors?.['pattern']) {
+                <p class="text-red-500 text-xs mt-1">
+                  At least 8 characters with uppercase, lowercase, number, and special character
+                </p>
+              }
+            }
+          </div>
+
+          <div class="auth__form-group">
+            <label class="auth__form-label"
+              >Confirm Password <span class="text-red-500">*</span></label
+            >
+            <input
+              type="password"
+              name="ConfirmedPassword"
+              ngModel
+              required
+              placeholder="••••••••"
+              class="auth__form-input text-gray-800 bg-white placeholder-gray-400"
+              #confirmedPassword="ngModel"
+            />
+            @if (
+              confirmedPassword.touched &&
+              registerForm.value.Password !== registerForm.value.ConfirmedPassword
+            ) {
+              <p class="text-red-500 text-xs mt-1">Passwords do not match</p>
+            }
+          </div>
+        </div>
+
+        <div class="auth__form-group">
+          <label class="auth__form-label">Profile Image</label>
+
+          <input
+            #imageInput
+            type="file"
+            name="ImageFile"
+            accept="image/*"
+            (change)="onFileChange($event)"
+            class="hidden"
+          />
+
+          @if (imagePreviewUrl) {
+            <div class="auth__image-preview">
+              <img
+                [src]="imagePreviewUrl"
+                alt="Selected profile preview"
+                class="auth__image-preview-img"
+              />
+              <button
+                type="button"
+                class="auth__image-remove"
+                (click)="removeSelectedImage(imageInput)"
+                aria-label="Remove selected image"
+              >
+                ×
+              </button>
+            </div>
+          } @else {
+            <button type="button" class="auth__image-picker" (click)="imageInput.click()">
+              <i class="pi pi-image text-xl text-primary"></i>
+              <span class="font-semibold text-text-primary">Browse image</span>
+              <span class="text-sm text-text-secondary">
+                Choose a profile photo and preview it before submitting
+              </span>
+            </button>
+          }
+        </div>
+
+        <div class="border border-gray-200 rounded-2xl p-4 space-y-4">
+          <p class="text-sm font-semibold text-text-primary">Address</p>
+
+          <div ngModelGroup="Addresses">
+            <div class="rounded-2xl bg-gray-50 px-4 py-3 text-sm text-text-secondary">
+              Your current location will be requested automatically when you create your account.
+            </div>
+
+            @if (locationError) {
+              <p class="text-red-500 text-xs mt-1">{{ locationError }}</p>
+            }
+            @if (locationSuccess) {
+              <p class="text-green-600 text-xs mt-1">Location captured successfully</p>
+            }
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+              <div class="auth__form-group">
+                <label class="auth__form-label">Address Label</label>
+                <select
+                  name="Label"
+                  ngModel
+                  class="auth__form-input text-gray-800 bg-white placeholder-gray-400"
+                >
+                  <option [value]="0">Farm</option>
+                  <option [value]="1">Warehouse</option>
+                  <option [value]="2">Home</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-2 mt-6">
+                <input
+                  type="checkbox"
+                  id="isDefault"
+                  name="IsDefault"
+                  ngModel
+                  class="w-4 h-4 accent-primary"
+                />
+                <label for="isDefault" class="text-sm text-text-secondary"
+                  >Set as default address</label
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 py-2">
+          <input
+            type="checkbox"
+            id="terms"
+            name="terms"
+            ngModel
+            required
+            class="w-4 h-4 accent-primary"
+          />
+          <label for="terms" class="text-sm text-text-secondary">
+            I agree to the <a href="#" class="text-primary underline">Terms and Conditions</a>
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="registerForm.invalid || isSubmitting"
+          class="auth__form-button disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {{ isSubmitting ? 'Creating Account...' : 'Create Account' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

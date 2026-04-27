@@ -1,0 +1,126 @@
+<!-- cart.component.html -->
+<div class="min-h-screen bg-background py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-text-primary">Shopping Cart</h1>
+      <p class="text-text-secondary mt-1">Review your items and proceed to checkout</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Cart Items Section -->
+      <div class="lg:col-span-2">
+        <div class="bg-surface rounded-2xl shadow-sm overflow-hidden">
+          <!-- Cart Header -->
+          <div class="p-6 border-b border-gray-100">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-semibold text-text-primary">Cart Items</h2>
+              <span class="text-text-secondary">4 items</span>
+            </div>
+          </div>
+
+          <!-- Cart Items List -->
+          <div class="divide-y divide-gray-100">
+            
+
+            <!-- Cart Item 2 -->
+            <div class="p-6 flex flex-col sm:flex-row gap-6">
+              <div class="sm:w-32 h-32 bg-accent rounded-xl overflow-hidden flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=150&h=150&fit=crop" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="text-xs text-primary font-medium bg-primary-light/10 px-2 py-0.5 rounded-full">Vegetables</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary">Organic Tomatoes</h3>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex items-center gap-1">
+                        <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <span class="text-sm text-text-secondary">4.9</span>
+                      </div>
+                      <span class="text-xs text-text-secondary">•</span>
+                      <span class="text-sm text-text-secondary">Farmer: Fatima El Sayed</span>
+                    </div>
+                    <p class="text-text-secondary text-sm mt-2">Vine-ripened organic tomatoes, perfect for salads and cooking.</p>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xl font-bold text-primary">$3.49</div>
+                    <div class="text-xs text-text-secondary">per kg</div>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-4 pt-4 border-t border-gray-100">
+                  <div class="flex items-center gap-4">
+                    <div class="flex items-center border border-gray-200 rounded-lg">
+                      <button class="px-3 py-1 text-text-secondary hover:text-primary transition-colors">-</button>
+                      <span class="w-10 text-center text-text-primary">1</span>
+                      <button class="px-3 py-1 text-text-secondary hover:text-primary transition-colors">+</button>
+                    </div>
+                    <button class="text-error hover:text-error/80 text-sm flex items-center gap-1 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                      </svg>
+                      Remove
+                    </button>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-sm text-text-secondary">Subtotal</div>
+                    <div class="text-lg font-semibold text-text-primary">$3.49</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Order Summary Section -->
+      <div class="lg:col-span-1">
+        <div class="bg-surface rounded-2xl shadow-sm overflow-hidden sticky top-8">
+          <div class="p-6 border-b border-gray-100">
+            <h2 class="text-xl font-semibold text-text-primary">Order Summary</h2>
+          </div>
+          
+          <div class="p-6 space-y-4">
+            <!-- Subtotal -->
+            <div class="flex justify-between items-center">
+              <span class="text-text-secondary">Subtotal</span>
+              <span class="text-text-primary font-medium">$22.44</span>
+            </div>
+            
+            <!-- Shipping -->
+            <div class="flex justify-between items-center">
+              <span class="text-text-secondary">Shipping</span>
+              <span class="text-text-primary font-medium">$5.00</span>
+            </div>
+
+
+            <!-- Total -->
+            <div class="border-t border-gray-100 pt-4">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-text-primary font-semibold text-lg">Total</span>
+                <span class="text-primary font-bold text-2xl">$27.44</span>
+              </div>
+              <p class="text-xs text-text-secondary">Including $2.44 tax</p>
+            </div>
+
+            <!-- Checkout Button -->
+            <button class="w-full bg-primary hover:bg-primary-dark text-text-on-primary py-3 rounded-xl font-semibold transition-all duration-200 mt-4">
+              Proceed to Checkout
+            </button>
+
+         
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>

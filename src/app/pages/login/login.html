@@ -1,0 +1,94 @@
+<div class="auth">
+  <!-- Background -->
+  <div class="auth__bg absolute inset-0 z-0">
+    <img
+      src="/images/auth-bg.jpg"
+      alt="Agricultural field background"
+      class="w-full h-full object-cover blur-sm"
+    />
+    <div class="auth__bg-overlay absolute inset-0 bg-black/20"></div>
+  </div>
+
+  <!-- Card -->
+  <div
+    class="auth__card relative z-10 max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row"
+  >
+    <!-- Left Panel -->
+    <div class="auth__panel md:w-2/5 bg-primary p-10 text-white flex flex-col justify-center">
+      <h2 class="auth__panel-title text-3xl font-bold mb-4">Welcome Back to Taawoni!</h2>
+      <p class="auth__panel-desc text-green-50/90 mb-8 leading-relaxed">
+        Join thousands of farmers and traders in a smarter agricultural community.
+      </p>
+
+      <ul class="auth__features space-y-5">
+        <li class="auth__features-item flex items-center gap-3">
+          <div class="auth__features-item-icon bg-white/20 p-1 rounded-full text-xs">✓</div>
+          <span class="auth__features-item-text text-sm font-medium">Direct Market Access</span>
+        </li>
+        <li class="auth__features-item flex items-center gap-3">
+          <div class="auth__features-item-icon bg-white/20 p-1 rounded-full text-xs">✓</div>
+          <span class="auth__features-item-text text-sm font-medium">AI Crop Diagnosis</span>
+        </li>
+        <li class="auth__features-item flex items-center gap-3">
+          <div class="auth__features-item-icon bg-white/20 p-1 rounded-full text-xs">✓</div>
+          <span class="auth__features-item-text text-sm font-medium">Real-time Price Tracking</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right Panel / Form -->
+    <div class="auth__form md:w-3/5 p-8 md:p-14 bg-white">
+      <div class="auth__form-header mb-10">
+        <h1 class="text-2xl font-bold text-text-primary">Login to your account</h1>
+        <p class="text-text-secondary mt-2 text-sm">
+          Don't have an account?
+          <a href="#" class="text-primary font-bold hover:underline">Sign up</a>
+        </p>
+      </div>
+
+      <form (ngSubmit)="Login()" class="space-y-6">
+        <!-- Email -->
+        <div class="auth__form-group">
+          <label
+            class="auth__form-label block text-xs font-bold text-text-secondary uppercase tracking-wider mb-2"
+          >
+            Email Address
+          </label>
+          <input
+            type="email"
+            name="email"
+            placeholder="name@example.com"
+            class="auth__form-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-gray-300 bg-gray-50/50"
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="auth__form-group">
+          <div class="flex justify-between mb-2">
+            <label
+              class="auth__form-label block text-xs font-bold text-text-secondary uppercase tracking-wider"
+              >Password</label
+            >
+            <a href="#" class="auth__form-forgot text-xs text-primary hover:underline font-bold"
+              >Forgot?</a
+            >
+          </div>
+          <input
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            class="auth__form-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-gray-300 bg-gray-50/50"
+          />
+        </div>
+
+        <!-- Button -->
+        <button
+          type="submit"
+          class="auth__form-button w-full bg-primary hover:bg-primary-dark text-text-on-primary font-bold py-4 rounded-xl shadow-lg transition-all transform active:scale-95 mt-4"
+        >
+          Login Account
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
